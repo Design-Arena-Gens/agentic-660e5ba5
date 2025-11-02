@@ -1,0 +1,60 @@
+:root {
+  --bg-1: #0f172a;
+  --bg-2: #111827;
+  --fg: #e5e7eb;
+  --muted: #94a3b8;
+  --accent: #22d3ee;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; background: radial-gradient(1000px 600px at 20% 10%, #0b1220, var(--bg-1)); color: var(--fg); font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji"; }
+
+.page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 32px;
+}
+
+.viewport {
+  width: min(720px, 92vw);
+  border-radius: 16px;
+  padding: 40px 28px 24px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border: 1px solid rgba(255,255,255,0.08);
+  box-shadow: 0 10px 35px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.05);
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+
+.title { font-size: clamp(28px, 4vw, 44px); line-height: 1.1; margin: 0 0 8px; }
+.subtitle { color: var(--muted); margin: 0 0 28px; }
+
+.btn {
+  appearance: none;
+  border: none;
+  background: linear-gradient(180deg, #22d3ee, #0891b2);
+  color: #041016;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  padding: 14px 18px;
+  border-radius: 12px;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(34, 211, 238, 0.35);
+  transition: transform .12s ease, box-shadow .2s ease;
+}
+.btn:hover { transform: translateY(-1px); box-shadow: 0 12px 26px rgba(34, 211, 238, 0.45); }
+.btn:active { transform: translateY(0); }
+
+.footer { margin-top: 28px; color: var(--muted); font-size: 12px; }
+
+.roll { animation: barrel-roll 1.2s ease-in-out both; }
+
+@keyframes barrel-roll {
+  0%   { transform: perspective(900px) rotateZ(0deg) rotateX(0deg) scale(1); }
+  20%  { transform: perspective(900px) rotateZ(72deg) rotateX(12deg) scale(1.02); }
+  50%  { transform: perspective(900px) rotateZ(180deg) rotateX(-6deg) scale(1); }
+  80%  { transform: perspective(900px) rotateZ(300deg) rotateX(10deg) scale(1.02); }
+  100% { transform: perspective(900px) rotateZ(360deg) rotateX(0deg) scale(1); }
+}
